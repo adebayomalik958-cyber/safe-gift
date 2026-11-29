@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safe Gift | Share Your Photos</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+  color: #14251f;
+}
+
+header {
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: #087d43;
+}
+
+.logo span { color: #14251f; }
+
+nav { display: flex; gap: 22px; align-items: center; }
+
+nav a {
+  text-decoration: none;
+  color: #34443c;
+  font-size: 14px;
+}
+
+.admin {
+  background: #078746;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 30px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 65px);
+  margin-bottom: 12px;
+}
+
+.hero h1 span { color: #078746; }
+
+.hero p {
+  color: #718078;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.upload-box {
+  max-width: 680px;
+  margin: 30px auto;
+  padding: 28px;
+  border: 1px solid #e5eee8;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(0,70,35,0.08);
+}
+
+.upload-box h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dce7df;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+
+input[type="file"] { display: none; }
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice {
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 13px;
+  background: #eff9f2;
+  border: 1px solid #d9eee0;
+  cursor: pointer;
+  color: #087d43;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.choice:hover { background: #e1f3e7; }
+
+.choice small {
+  display: block;
+  margin-top: 8px;
+  color: #63766a;
+  font-weight: normal;
+}
+
+#preview {
+  display: none;
+  margin: 20px auto;
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 14px;
+}
+
+.submit {
+  width: 100%;
+  padding: 17px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 13px;
+  background: #078746;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit:hover { background: #056b37; }
+
+.note {
+  text-align: center;
+  color: #819087;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.recent {
+  padding: 35px 6%;
+  background: #f8fbf9;
+  text-align: center;
+}
+
+.recent h2 { margin-bottom: 10px; }
+
+.recent p {
+  color: #718078;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #78877e;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header { padding: 17px 5%; }
+  nav a { display: none; }
+  .logo { font-size: 23px; }
+  .hero { padding-top: 50px; }
+  .upload-box { margin: 20px 15px; padding: 20px; }
+  .choices { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><span>Safe</span> Gift 🎁</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#privacy">Privacy</a>
+    <button class="admin" onclick="alert('Admin login will be available after we build your private dashboard.')">Admin Login</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Safe <span>Gift</span></h1>
+  <p>Your photos, shared safely.</p>
+  <p>Share a photo with us in just a few simple steps.</p>
+</section>
+
+<section class="upload-box">
+  <h2>📷 Submit Your Photo</h2>
+
+  <form id="photoForm">
+    <label for="name">Your Name *</label>
+    <input
+      type="text"
+      id="name"
+      placeholder="Enter your name..."
+      required
+    >
+
+    <div class="choices">
+      <label class="choice" for="camera">
+        📷 Take a Photo
+        <small>Use your camera</small>
+      </label>
+
+      <input
+        type="file"
+        id="camera"
+        accept="image/*"
+        capture="environment"
+      >
+
+      <label class="choice" for="gallery">
+        🖼️ Choose from Gallery
+        <small>Pick a photo</small>
+      </label>
+
+      <input
+        type="file"
+        id="gallery"
+        accept="image/*"
+      >
+    </div>
+
+    <img id="preview" alt="Selected photo preview">
+
+    <p class="note">
+      By submitting, you agree that your photo and name
+      will be received and viewed by the Safe Gift administrator.
+    </p>
+
+    <button type="submit" class="submit">
+      Submit Photo
+    </button>
+  </form>
+
+  <p class="note">Your photo is not uploaded yet. Secure submission will be enabled when storage is connected.</p>
+</section>
+
+<section class="recent" id="about">
+  <h2>About Safe Gift</h2>
+  <p>A simple and convenient way to share your photos with us.</p>
+</section>
+
+<footer id="privacy">
+  Your privacy matters to us.<br><br>
+  © 2026 Safe Gift. All rights reserved.
+</footer>
+
+<script>
+const camera = document.getElementById("camera");
+const gallery = document.getElementById("gallery");
+const preview = document.getElementById("preview");
+
+let selectedFile = null;
+
+function showPhoto(file) {
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image smaller than 5MB.");
+    return;
+  }
+
+  selectedFile = file;
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+}
+
+camera.addEventListener("change", () => {
+  if (camera.files[0]) {
+    gallery.value = "";
+    showPhoto(camera.files[0]);
+  }
+});
+
+gallery.addEventListener("change", () => {
+  if (gallery.files[0]) {
+    camera.value = "";
+    showPhoto(gallery.files[0]);
+  }
+});
+
+document.getElementById("photoForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (!selectedFile) {
+    alert("Please take or select a photo first.");
+    return;
+  }
+
+  alert("Your photo is selected! We still need to connect secure photo storage before submissions can be sent.");
+});
+</script>
+
+</body>
+</html>
